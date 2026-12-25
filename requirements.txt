@@ -1,0 +1,21 @@
+# Mishra Neo - Custom LLM Dependencies
+# Optimized for Kaggle T4, Google Colab, and single-GPU cloud instances
+
+# Core Deep Learning
+torch>=2.1.0
+
+# Hugging Face Ecosystem
+tokenizers>=0.15.0
+transformers>=4.38.0
+datasets>=2.18.0
+
+# Progress & Networking
+tqdm>=4.66.0
+requests>=2.31.0
+
+# Multi-Source Data Collection
+duckduckgo-search>=5.0.0
+wikipedia-api>=0.6.0
+
+# Web UI for Inference & Chat
+gradio>=4.20.0

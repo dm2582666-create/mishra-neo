@@ -1,0 +1,92 @@
+{
+  "project_name": "Mishra Neo",
+  "version": "1.0.0",
+  "model": {
+    "model_name": "mishra-neo-88m",
+    "vocab_size": 16384,
+    "dim": 768,
+    "n_layers": 12,
+    "n_heads": 12,
+    "n_kv_heads": 4,
+    "intermediate_size": 2048,
+    "max_seq_len": 512,
+    "norm_eps": 1e-5,
+    "rope_theta": 10000.0,
+    "dropout": 0.05,
+    "tie_embeddings": true,
+    "bias": false,
+    "pad_token_id": 0,
+    "unk_token_id": 1,
+    "bos_token_id": 2,
+    "eos_token_id": 3
+  },
+  "tokenizer": {
+    "corpus_path": "corpus.txt",
+    "output_dir": ".",
+    "vocab_size": 16384,
+    "min_frequency": 2,
+    "special_tokens": [
+      "<|pad|>",
+      "<|unk|>",
+      "<|bos|>",
+      "<|eos|>",
+      "<|system|>",
+      "<|user|>",
+      "<|assistant|>",
+      "<|end|>"
+    ]
+  },
+  "data": {
+    "output_path": "corpus.txt",
+    "log_path": "logs/data_collector.log",
+    "searxng_urls": [
+      "http://localhost:8080",
+      "https://searx.be",
+      "https://search.sapti.me",
+      "https://paulgo.io"
+    ],
+    "request_timeout": 8,
+    "min_chars_per_query": 200,
+    "max_results_per_query": 8,
+    "delay_between_queries": 1.2,
+    "max_retries": 2,
+    "wikipedia_languages": ["en", "hi"],
+    "append_mode": false
+  },
+  "training": {
+    "corpus_path": "corpus.txt",
+    "vocab_path": "vocab.json",
+    "merges_path": "merges.txt",
+    "tokenizer_json_path": "tokenizer.json",
+    "checkpoint_path": "mishra_neo_model.pt",
+    "best_checkpoint_path": "mishra_neo_best.pt",
+    "log_dir": "logs",
+    "epochs": 3,
+    "max_steps": -1,
+    "batch_size": 8,
+    "grad_accum_steps": 4,
+    "learning_rate": 3e-4,
+    "min_lr": 3e-5,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "max_grad_norm": 1.0,
+    "val_split": 0.05,
+    "eval_interval": 200,
+    "eval_batches": 20,
+    "save_interval": 500,
+    "log_interval": 20,
+    "precision": "auto",
+    "gradient_checkpointing": false,
+    "num_workers": 2,
+    "seed": 42
+  },
+  "generation": {
+    "max_new_tokens": 200,
+    "temperature": 0.7,
+    "top_k": 50,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15
+  }
+}
